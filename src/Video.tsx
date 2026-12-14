@@ -954,13 +954,13 @@ function sceneAt(t: number, take: number): Shot {
       const yPer = lerp(lerp(0.72, 1.58, angkat), yP + 1.72, pasang), zPer = lerp(1.05, 0.16, pasang);
       const miring = Math.sin(angkat * Math.PI) * 0.04;
       const cx = lerp(0.58, 0.72, pasang), cz = lerp(0.85, 0.58, pasang), cy = seg(f, [[0.30, 0], [0.62, 0.50]]);
-      const gE: V3 = [-0.55, yPer - 0.20, zPer + 0.28], gJ: V3 = [0.55, yPer - 0.20, zPer + 0.28];
+      const gE: V3 = [-0.58, yPer - 0.30, zPer + 0.30], gJ: V3 = [0.58, yPer - 0.30, zPer + 0.30];
       const lepas = f > 0.90;
       return {...lacak(f, [[0, [-0.38, 0.66, 4.22], [0.0, 1.30, 0.4], 60], [0.45, [-0.30, 0.70, 4.12], [0.0, 1.46, 0.3], 60],
           [1, [-0.34, 0.78, 4.28], [0.02, 1.60, 0], 60]]), cahaya: 'pabrik',
-        people: [eliP([-cx, cy, cz], {gaze: [0, yPer + 0.2, 0.3], gripPts: lepas ? undefined : {r: gE, l: [-0.34, yPer - 0.04, zPer + 0.38]},
+        people: [eliP([-cx, cy, cz], {gaze: [0, yPer + 0.2, 0.3], gripPts: lepas ? undefined : {r: gE},
             ...peran(f, [[0, 'slump', 'angry'], [0.2, 'pull', 'rage'], [0.82, 'pull', 'neutral'], [0.90, 'idle', 'smirk']])}),
-          joss([cx, cy, cz], {gaze: [0, yPer + 0.2, 0.3], gripPts: lepas ? undefined : {l: gJ, r: [0.34, yPer - 0.04, zPer + 0.38]},
+          joss([cx, cy, cz], {gaze: [0, yPer + 0.2, 0.3], gripPts: lepas ? undefined : {l: gJ},
             ...peran(f, [[0, 'slump', 'rage'], [0.25, 'pull', 'rage'], [0.90, 'idle', 'tired']])})],
         node: <group><Pabrik t={t} /><Lift yP={yP} open={0} tali={f > 0.88 ? 'utuh' : 'tanpa'} t={t} per={false} balokKiri={0} balokKanan={0} drumP={null} />
           {[-0.78, 0.78].map((x) => <Box key={x} p={[x, 0.25, 0.58]} s={[0.58, 0.50, 0.58]} map={petiTex('peti5', 'OTIS')} />)}
